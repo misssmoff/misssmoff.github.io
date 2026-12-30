@@ -8,3 +8,19 @@
 .divider{font-weight:400;opacity:.55;padding:0 .45em}
 .nav a:not(.arrow-link)::after{display:none}
 .card .arrow-link{font-size:12px}
+
+/* Equal visual weight for every case study */
+.features{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.card,.card:first-child,.card:nth-child(2){grid-column:span 1}.card img,.photo-note{aspect-ratio:4/3;object-fit:cover}@media(max-width:850px){.features{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.features{display:grid;grid-template-columns:1fr}}
+
+/* Restored asymmetric editorial grid */
+@media(min-width:851px){.features{grid-template-columns:repeat(12,minmax(0,1fr));gap:55px 28px}.card{grid-column:span 6}.card:first-child{grid-column:span 8}.card:nth-child(2){grid-column:span 4}}
+
+/* Restored rounded segmented mode switch */
+.switch{border:1px solid var(--ink);border-radius:999px;padding:4px;gap:3px;overflow:hidden}
+.switch button{border-radius:999px;padding:12px 22px;opacity:1;transition:background .2s,color .2s}
+.switch button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+/* SVG replaces the broken pseudo-element arrow */
+.arrow-link::before,.arrow-link::after{content:none!important;display:none!important}
+.arrow-link{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.arrow-link svg{width:21px;height:21px;display:block;flex:none;overflow:visible}
+.arrow-link svg path{stroke:currentColor;stroke-width:2.1;stroke-linecap:square;stroke-linejoin:miter;fill:none}
